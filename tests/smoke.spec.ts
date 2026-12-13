@@ -342,6 +342,9 @@ test.describe('contact endpoint', () => {
       origin: baseURL!,
       'cf-connecting-ip': '203.0.113.99',
     };
+    // Miniflare resets every rate-limit count when the wall-clock minute turns.
+    const msLeftInMinute = 60_000 - (Date.now() % 60_000);
+    if (msLeftInMinute < 10_000) await new Promise((r) => setTimeout(r, msLeftInMinute));
     let last = 0;
     for (let i = 0; i < 6; i++)
       last = (await request.post('/api/contact', { form: valid, headers })).status();
