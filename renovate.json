@@ -32,6 +32,12 @@
       "prPriority": 5
     },
     {
+      "description": "@astrojs/cloudflare 15 replaces wrangler.jsonc with cloudflare.config.ts and Wrangler with the cf CLI, so its PR fails the build until that migration is done; open it from the dashboard when the migration starts",
+      "matchPackageNames": ["@astrojs/cloudflare"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "astro check needs the TypeScript programmatic API, which the native TypeScript 7 compiler does not ship yet; lift once Astro supports it (withastro/roadmap discussion 1321)",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
