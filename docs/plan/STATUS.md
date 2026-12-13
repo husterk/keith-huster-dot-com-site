@@ -18,6 +18,7 @@ Hand-off file between sessions. Rewritten at the end of every session; describes
 
 ## Open
 
+- #240 (waiting until early 2027): migrate to `@astrojs/cloudflare` 15 and the `cf` CLI, which replace `wrangler.jsonc` with `cloudflare.config.ts` and Wrangler itself. Cloudflare is phasing Wrangler out, but it stays maintained for 18 months after a final major that has no date yet, and adapter 14 supports the current Astro. The issue maps each Wrangler use to `cf` and lists what to settle first, chiefly PR preview URLs behind Access. The update waits under Pending Approval on the Dependency Dashboard (#1); ticking it there opens the PR. Start sooner if Astro outgrows adapter 14 or Cloudflare dates the final Wrangler major.
 - #243 (waiting): the smoke test for the no-JS contact path sometimes gets a 500 because miniflare drops the request (`TypeError: fetch failed` in `dispatchFetch`). It does not reproduce locally or in a Linux container, and the CI log omits the error's cause; the issue lists what was ruled out. CI retries a failed test once (#247), so it shows up as flaky in the `test` job output instead of blocking a PR. The next flaky run is the chance to capture the cause.
 - Merged 2026-12-13 (#239): `astro` 7.5.1 (including the 7.4.7 security fix), Node 26.15.0, Bun 1.4.5, wrangler 4.173.1, `@astrojs/cloudflare` 14.4.11, Playwright 1.66.0, @lhci/cli 0.17.0 with Lighthouse 13.8.0, mise 2026.12.7 in CI, and a lock file refresh. Keith confirmed the contact form still sends.
 - Every content string now lives in src/content: site.yaml carries the nav, section headings and intros, form labels and status messages, endpoint messages, SEO and structured-data fields and the 404 copy; colophon.yaml carries the colophon headings, rail note and all route map labels. Keith reviewed every content file on 2026-09-20 (#100). The copyright year is computed at build time.
@@ -28,8 +29,7 @@ Hand-off file between sessions. Rewritten at the end of every session; describes
 
 ## Blocked on Keith
 
-- #240: when to migrate to `@astrojs/cloudflare` 15, which replaces `wrangler.jsonc` with `cloudflare.config.ts` and Wrangler with the `cf` CLI. The update waits under Pending Approval on the Dependency Dashboard (#1); ticking it there opens the PR.
-- `OP_SERVICE_ACCOUNT_TOKEN` exists only as `production` and `preview` environment secrets, and previews use their own service account and vault (#228).
+- Nothing. `OP_SERVICE_ACCOUNT_TOKEN` exists only as `production` and `preview` environment secrets, and previews use their own service account and vault (#228).
 
 ## Done at cutover
 
